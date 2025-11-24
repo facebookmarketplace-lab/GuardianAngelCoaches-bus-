@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guardian Angel Coaches</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* General */
+body { margin:0; font-family:'Roboto', sans-serif; background:#f4f6f9; color:#333; }
+* { box-sizing:border-box; }
+
+/* Header */
+header { display:flex; flex-direction:column; align-items:center; background:linear-gradient(90deg,#0052cc,#00bfff); color:white; padding:20px 10px; position:sticky; top:0; z-index:1000; box-shadow:0 4px 8px rgba(0,0,0,0.2);}
+header .logo { background:#0052cc; color:white; font-weight:bold; font-size:2rem; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:8px; box-shadow:0 4px 10px rgba(0,0,0,0.3);}
+header h1 { margin:0; font-size:1.8rem; text-align:center;}
+header .motto { color:orange; font-size:1rem; font-weight:bold; margin:5px 0 5px; text-align:center;}
+header .description { font-size:0.95rem; text-align:center; max-width:700px; margin-bottom:10px; }
+
+/* Modern Nav */
+.modern-nav { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:5px;}
+.modern-nav a { text-decoration:none; padding:8px 15px; background:rgba(255,255,255,0.2); color:white; font-weight:bold; border-radius:50px; box-shadow:0 3px 6px rgba(0,0,0,0.2); transition:all 0.3s ease; font-size:0.9rem; position:relative;}
+.modern-nav a::after { content:''; display:block; width:0; height:3px; background:#ff6600; transition:width 0.3s; position:absolute; bottom:-4px; left:50%; transform:translateX(-50%); border-radius:2px;}
+.modern-nav a:hover { background:rgba(255,255,255,0.4); transform:translateY(-2px);}
+.modern-nav a:hover::after, .modern-nav a.active::after { width:50%; }
+
+/* Hero Section */
+.hero { position:relative; background-image:url('https://images.unsplash.com/photo-1558980394-0c672b1e3db4?auto=format&fit=crop&w=1350&q=80'); background-size:cover; background-position:center; color:white; padding:120px 15px 60px; text-align:center;}
+.hero::after { content:''; position:absolute; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.45); z-index:1;}
+.hero h2, .hero p, .hero .hero-search, .hero table { position:relative; z-index:2; }
+.hero h2 { font-size:2.5rem; margin-bottom:15px;}
+.hero p { font-size:1rem; margin-bottom:20px;}
+.hero .hero-search { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:15px;}
+.hero .hero-search select, .hero .hero-search input { padding:10px; border-radius:6px; border:none; min-width:120px; font-size:0.95rem;}
+.hero .hero-search button { padding:10px 18px; border:none; border-radius:6px; background:#ff6600; color:white; font-weight:bold; cursor:pointer; transition:0.3s;}
+.hero .hero-search button:hover { background:#ff9933; }
+#heroPrice { color:#ff6600; font-weight:bold; margin-top:10px; font-size:1.1rem; }
+
+/* Counties & Price Table */
+.hero table {
+  width: 100%;
+  max-width: 700px;
+  margin: 15px auto 0;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  font-size: 0.95rem;
+}
+
+.hero th, .hero td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+  color: #333;
+}
+
+.hero th {
+  background: #0052cc;
+  color: white;
+  font-weight: bold;
+}
+
+.hero tr:nth-child(even) { background: #f2f2f2; }
+
+/* Main Section */
+main { max-width:1000px; margin:30px auto; padding:0 15px; }
+
+/* Section Titles */
+h2 { color:#0052cc; margin-bottom:20px; font-size:1.8rem; text-align:center; }
+
+/* Cards */
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:15px;}
+.card { background:white; padding:20px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); transition:transform 0.2s, box-shadow 0.2s;}
+.card:hover { transform:translateY(-4px); box-shadow:0 6px 15px rgba(0,0,0,0.15);}
+.card h3 { font-size:1.1rem; margin-bottom:8px; }
+
+/* Form */
+form { background:white; padding:25px; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.1); max-width:600px; margin:auto; }
+form h3 { margin-top:0; color:#0052cc; text-align:center;}
+form label { display:block; margin:10px 0 5px; font-weight:bold; font-size:0.95rem;}
+form input, form select { width:100%; padding:10px; border-radius:6px; border:1px solid #ccc; font-size:0.95rem; }
+form button { background:#0052cc; color:white; padding:12px; border:none; border-radius:6px; font-size:1rem; margin-top:15px; cursor:pointer; width:100%;}
+form button:hover { background:#00bfff; }
+
+/* Payment Info */
+#paymentInfo { display:none; margin-top:20px; padding:15px; background:#fff3e0; border-radius:10px; text-align:center; font-weight:bold; color:#ff6600; font-size:1rem; }
+
+/* Footer */
+footer { background:#0052cc; color:white; text-align:center; padding:18px 10px; font-size:0.9rem;}
+footer a { color:white; text-decoration:underline; }
+
+/* Responsive */
+@media(max-width:600px){ .hero h2 { font-size:2rem;} .hero p{font-size:0.9rem;} .hero table{font-size:0.85rem;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">G</div>
+  <h1>Guardian Angel Coaches</h1>
+  <p class="motto">Best Ahead of the Rest</p>
+  <p class="description">Providing safe, reliable, and convenient bus services across Kenya. Check routes, prices, and book your seat easily!</p>
+  <nav class="modern-nav">
+    <a href="#services">Svc</a>
+    <a href="#fleet">Fleet</a>
+    <a href="#hero">Price</a>
+    <a href="#booking">Book</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <h2>Your Comfort, Our Priority</h2>
+  <p>Safe, reliable bus services across Kenya</p>
+  <div class="hero-search">
+    <select id="heroFrom">
+      <option value="">From</option>
+      <option>Nairobi</option><option>Mombasa</option><option>Kisumu</option><option>Eldoret</option><option>Busia</option><option>Nakuru</option><option>Western County</option>
+    </select>
+    <select id="heroTo">
+      <option value="">To</option>
+      <option>Nairobi</option><option>Mombasa</option><option>Kisumu</option><option>Eldoret</option><option>Busia</option><option>Nakuru</option><option>Western County</option>
+    </select>
+    <input type="number" id="heroSeats" placeholder="Seats" min="1" value="1">
+    <button id="heroCheck">Check Price</button>
+  </div>
+  <p id="heroPrice"></p>
+
+  <!-- Counties & Price Table -->
+  <table>
+    <tr><th>From</th><th>To</th><th>Price (Ksh)</th></tr>
+    <tr><td>Nairobi</td><td>Mombasa</td><td>2000</td></tr>
+    <tr><td>Nairobi</td><td>Kisumu</td><td>1500</td></tr>
+    <tr><td>Nairobi</td><td>Eldoret</td><td>1200</td></tr>
+    <tr><td>Nairobi</td><td>Nakuru</td><td>1000</td></tr>
+    <tr><td>Nairobi</td><td>Busia</td><td>2500</td></tr>
+    <tr><td>Nairobi</td><td>Western County</td><td>2800</td></tr>
+  </table>
+</section>
+
+<main>
+<!-- Services -->
+<section class="services" id="services">
+<h2>Our Services</h2>
+<div class="cards">
+  <div class="card"><h3>Intercity</h3><p>Comfortable travel between major cities.</p></div>
+  <div class="card"><h3>Airport</h3><p>Fast transfers to/from airports.</p></div>
+  <div class="card"><h3>Charters</h3><p>Custom trips for groups or corporate events.</p></div>
+</div>
+</section>
+
+<!-- Fleet -->
+<section class="fleet" id="fleet">
+<h2>Our Fleet</h2>
+<div class="cards">
+  <div class="card"><h3>Luxury</h3><p>AC, entertainment, and premium comfort.</p></div>
+  <div class="card"><h3>Mini Buses</h3><p>Smaller groups, safe and comfortable.</p></div>
+</div>
+</section>
+
+<!-- Booking -->
+<section class="booking" id="booking">
+<h2>Book Your Trip</h2>
+<form id="bookingForm">
+<h3>Reserve Seat</h3>
+<label>Name</label><input type="text" id="name" required>
+<label>Email</label><input type="email" id="email" required>
+<label>Phone</label><input type="tel" id="phone" required>
+<label>From</label>
+<select id="from" required>
+  <option value="">Select</option>
+  <option>Nairobi</option><option>Mombasa</option><option>Kisumu</option><option>Eldoret</option><option>Busia</option><option>Nakuru</option><option>Western County</option>
+</select>
+<label>To</label>
+<select id="to" required>
+  <option value="">Select</option>
+  <option>Nairobi</option><option>Mombasa</option><option>Kisumu</option><option>Eldoret</option><option>Busia</option><option>Nakuru</option><option>Western County</option>
+</select>
+<label>Date</label><input type="date" id="date" required>
+<label>Seats</label><input type="number" id="seats" min="1" value="1">
+<label>Price</label><input type="text" id="price" readonly value="Ksh 0">
+<button type="submit">Book</button>
+</form>
+<div id="paymentInfo">Thank you! Pay to 0780176644. Contact: guardiancoaches@gmail.com</div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+<h2>Contact Us</h2>
+<div class="cards">
+<div class="card"><h3>Email</h3><p>guardiancoaches@gmail.com</p></div>
+<div class="card"><h3>Phone</h3><p>0780176644</p></div>
+<div class="card"><h3>Address</h3><p>Nairobi, Kenya</p></div>
+</div>
+</section>
+
+</main>
+<footer>&copy; 2025 Guardian Angel Coaches | <a href="#">Privacy Policy</a></footer>
+
+<script>
+// Booking price calculation
+const fromSelect=document.getElementById('from');
+const toSelect=document.getElementById('to');
+const seatsInput=document.getElementById('seats');
+const priceInput=document.getElementById('price');
+const bookingForm=document.getElementById('bookingForm');
+const paymentInfo=document.getElementById('paymentInfo');
+
+function calculatePrice(){
+  const from=fromSelect.value; const to=toSelect.value; const seats=seatsInput.value;
+  let base=0;
+  if(from && to && from!=to){
+    if((from=='Nairobi' && to=='Mombasa')||(from=='Mombasa' && to=='Nairobi')) base=2000;
+    else if((from=='Nairobi' && to=='Kisumu')||(from=='Kisumu' && to=='Nairobi')) base=1500;
+    else if((from=='Nairobi' && to=='Eldoret')||(from=='Eldoret' && to=='Nairobi')) base=1200;
+    else if((from=='Nairobi' && to=='Nakuru')||(from=='Nakuru' && to=='Nairobi')) base=1000;
+    else if((from=='Nairobi' && to=='Busia')||(from=='Busia' && to=='Nairobi')) base=2500;
+    else if((from=='Nairobi' && to=='Western County')||(from=='Western County' && to=='Nairobi')) base=2800;
+    else base=1500;
+  }
+  priceInput.value=`Ksh ${base*seats}`;
+}
+fromSelect.addEventListener('change',calculatePrice);
+toSelect.addEventListener('change',calculatePrice);
+seatsInput.addEventListener('input',calculatePrice);
+
+bookingForm.addEventListener('submit',function(e){e.preventDefault();paymentInfo.style.display='block';paymentInfo.scrollIntoView({behavior:'smooth'});});
+
+// Hero search
+const heroFrom=document.getElementById('heroFrom');
+const heroTo=document.getElementById('heroTo');
+const heroSeats=document.getElementById('heroSeats');
+const heroCheck=document.getElementById('heroCheck');
+const heroPrice=document.getElementById('heroPrice');
+
+heroCheck.addEventListener('click',function(){
+  const from=heroFrom.value; const to=heroTo.value; const seats=heroSeats.value;
+  let base=0;
+  if(from && to && from!=to){
+    if((from=='Nairobi' && to=='Mombasa')||(from=='Mombasa' && to=='Nairobi')) base=2000;
+    else if((from=='Nairobi' && to=='Kisumu')||(from=='Kisumu' && to=='Nairobi')) base=1500;
+    else if((from=='Nairobi' && to=='Eldoret')||(from=='Eldoret' && to=='Nairobi')) base=1200;
+    else if((from=='Nairobi' && to=='Nakuru')||(from=='Nakuru' && to=='Nairobi')) base=1000;
+    else if((from=='Nairobi' && to=='Busia')||(from=='Busia' && to=='Nairobi')) base=2500;
+    else if((from=='Nairobi' && to=='Western County')||(from=='Western County' && to=='Nairobi')) base=2800;
+    else base=1500;
+  }
+  heroPrice.textContent=`Ksh ${base*seats}`;
+});
+
+// Active nav highlighting
+const sections=document.querySelectorAll('section'); const navLinks=document.querySelectorAll('.modern-nav a');
+window.addEventListener('scroll',()=>{let current='';sections.forEach(sec=>{if(pageYOffset>=sec.offsetTop-120) current=sec.getAttribute('id');});
+navLinks.forEach(link=>{link.classList.remove('active'); if(link.getAttribute('href')=='#'+current) link.classList.add('active');});});
+</script>
+
+</body>
+</html>
